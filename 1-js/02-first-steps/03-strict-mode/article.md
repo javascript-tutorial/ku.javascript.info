@@ -1,4 +1,3 @@
-# The modern mode, "use strict"
 # مۆدی نوێ یوس سترێکت
 بۆ ماوەیەکی درێژ جافاسکریپت گەشەی کردووە بەبێ کێشەی گونجاندن. تایبەت مەندی نوێ زیاد دەکران لە کاتێکدا تایبەتمەندیە
 کۆنەکان دەستکاری نە دەکران.
@@ -6,14 +5,13 @@
 بەم شێوەیە کۆدە کۆنەکان هەر کاریان دەکر بەبی ئەوەی تێکبجن. بەلام لایەنە خراپەکەی ئەوە بوو کە هەر هەلەیەک لەلایەن دروست کەرانی جافسکریپت رووی بدابا ئەوا بۆ هەمیشە لە ناو زمانەکە دەمایەوە
 
 
-This was the case until 2009 when ECMAScript 5 (ES5) appeared. It added new features to the language and modified some of the existing ones. To keep the old code working, most such modifications are off by default. You need to explicitly enable them with a special directive: `"use strict"`.
+ئەم حالەتە بەردەوام بوو تاوەکو ٢٠٠٥ کاتێک ئێکما سکریپت دەرکەوت. کە تایبەتمەندی نوێی بۆ زمانەکە زیاد دەکرد وە دەستکاری ئەو تایبەتمەندیانەی دەکرد کە هەن. بۆ ئەوەی کۆدە کۆنەکان هەر کار بکەن زۆربەی ئەو دەستکاری کردنانە خۆیان لە کار خراون بۆ کارپێکردنیان پێویستە رێنمایی `"use strict"` بەکاربێنی
 
 ## "use strict"
 
-The directive looks like a string: `"use strict"` or `'use strict'`. When it is located at the top of a script, the whole script works the "modern" way.
+ئەم رێنماییە وەک سترینگ دیارە: `"use strict"` یاخود `'use strict'`. کاتێک دادەنرێت لەسەر سەرەوەی سکریپتێک ئەوا تەواوی سکریپتکە بە شێوازی نوێ کار دەکات
 
-For example:
-
+بۆ نمونە
 ```js
 "use strict";
 
@@ -21,13 +19,11 @@ For example:
 ...
 ```
 
-Quite soon we're going to learn functions (a way to group commands), so let's note in advance that `"use strict"` can be put at the beginning of a function. Doing that enables strict mode in that function only. But usually people use it for the whole script.
+بەزووی فێری فەنکشن دەبین (کە رێگایەکە بۆ بەگروپ کردنی چەند کۆماندێک) بۆیە بزانە کە دەکرێت `"use strict"` لە سەرەتای فەنکشنێک دابنرێت بەم شێوازە سترێکت مۆد تەنها لەو فەنکشنە کار دەکات. بەلام بە گشتی خەلک بۆ تەواوی سکریپتەکە مۆدەکە بەکاردەهێنن 
 
-````warn header="Ensure that \"use strict\" is at the top"
-Please make sure that `"use strict"` is at the top of your scripts, otherwise strict mode may not be enabled.
+````تکایە دلنیابە کە `"use strict"` لەسەر سەرەوەی سکریپتەکەتە ئەگەرنا دەکرێت کار نەکات
 
-Strict mode isn't enabled here:
-
+سترێکت مۆد لێرەدا کار ناکات:
 ```js no-strict
 alert("some code");
 // "use strict" below is ignored--it must be at the top
@@ -37,24 +33,24 @@ alert("some code");
 // strict mode is not activated
 ```
 
-Only comments may appear above `"use strict"`.
+دەکرێت تەنها کۆمێنت بنوسرێت لەسەروەی `"use strict"`
 ````
 
-```warn header="There's no way to cancel `use strict`"
-There is no directive like `"no use strict"` that reverts the engine to old behavior.
+```ئاگاداربە هێج رێگایەک نییە بۆ لەکارخستنی `use strict` 
+هیچ رێنماییکەی وەک `"no use strict"` کە والە مەکینەکە بکات بەشێوەی کۆن کار بکات
 
-Once we enter strict mode, there's no going back.
+کاتێک مۆدی سترێکت مان چالاک کرد گەرانەوە نییە
 ```
 
-## Browser console
+## براوسەر کۆنسول
 
-When you use a [developer console](info:devtools) to run code, please note that it doesn't `use strict` by default.
+کاتێک [developer console](info:devtools) بەکاردەهێنی بۆ رەنکردنی کۆد ئەوا خۆی مۆدی سترێکت بەکارناهێنێت 
 
-Sometimes, when `use strict` makes a difference, you'll get incorrect results.
+هەندێک کات کە `use strict` جیاوازیەک دروست دەکات ئەوا ئەنجامی ناراستت دەست دەکەوێت
 
-So, how to actually `use strict` in the console?
+کەوات چۆن `use strict` بەکاربێنین لە کۆنسولدا؟
 
-First, you can try to press `key:Shift+Enter` to input multiple lines, and put `use strict` on top, like this:
+سەرەتا دەتوانی دوگمەی `key:shift+enter` دابگریت بۆ ئەوەی بتوانین کۆمەلێک دێر کۆد بنوسیت وە `use strict` لەسەر هەموویان دابنێیت وەک ئەم نمونەی
 
 ```js
 'use strict'; <Shift+Enter for a newline>
@@ -62,9 +58,9 @@ First, you can try to press `key:Shift+Enter` to input multiple lines, and put `
 <Enter to run>
 ```
 
-It works in most browsers, namely Firefox and Chrome.
+لە زۆربەی براوسەرەکان کار دەکات وەک فایەر فۆکس و کرۆم
 
-If it doesn't, e.g. in an old browser, there's an ugly, but reliable way to ensure `use strict`. Put it inside this kind of wrapper:
+ئەگەر کاری نەکرد لە براوسەرێکی کۆندا ئەوا رێگایەکی ناشرین بەلام چێ متمانە هەیە بۆ ئەوەی دلنیا بین کە `use strict` کار دەکات مۆدەلە لە ناو ئەم شێوازە کۆدە بەکاربهێنە 
 
 ```js
 (function() {
@@ -74,18 +70,19 @@ If it doesn't, e.g. in an old browser, there's an ugly, but reliable way to ensu
 })()
 ```
 
-## Should we "use strict"?
+## ئایە پێویستە `use strict` بەکاربێنین؟
 
-The question may sound obvious, but it's not so.
+ئەم پرسیارە ئاشنا دیارە بەلام زۆریش وانییە
 
-One could recommend to start scripts with `"use strict"`... But you know what's cool?
+دەکرێت کەسێک پێشنیار بکات کە `use strict` بەکاربێنین لە سکریپتەکانمان ... بەلام دەزانیت چ شتێک زۆر باشە؟
 
-Modern JavaScript supports "classes" and "modules" - advanced language structures (we'll surely get to them), that enable `use strict` automatically. So we don't need to add the `"use strict"` directive, if we use them.
+جافاسکریپتی مۆدێرن پشگیری لە "classes" وە "modules" دەکات کە ئەمانە خۆیان ئۆتۆماتیکی `use strict` چالاک دەکەن
+بۆیە پێویست نییە کە رێنمایی `use strict` بەکاربێنین ئەگەر ئەمانە بەکاربێنین
 
-**So, for now `"use strict";` is a welcome guest at the top of your scripts. Later, when your code is all in classes and modules, you may omit it.**
+**کەواتە بۆ ئێستا `use strict` مێوانێکە لە سەرەوەی سکریپتەکەمان هەیە دواتر کاتێک کۆدەکەت لە کلاس و مۆدێل دابوو دەتوانیت لای ببەیت**
 
-As of now, we've got to know about `use strict` in general.
+بۆ ئێستا بە گشتی زانیاریمان زانی لەسەر `use strict`
 
-In the next chapters, as we learn language features, we'll see the differences between the strict and old modes. Luckily, there aren't many and they actually make our lives better.
+لە بەشی دواتر کە فێری تایبەت مەندیەکانی زمانەکە دەبین ئەو کات جیاوازی نێوان سترێکت مۆد و مۆدەکە کۆنەکان دەبینین خۆشبەختانە مۆدێکی زۆر مان نییە وە بەراستی ژیان مان ئاسان تر دەکەن
 
-All examples in this tutorial assume strict mode unless (very rarely) specified otherwise.
+هەموو ئەو نمونانەی ئەم فێرکاریە پێش بینی سکریپت مۆد دەکەن یاخود دەکرێت مۆدەکە بەکارنەهاتبێت
